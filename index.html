@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NoteAPI · Мои заметки</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fa-regular fa-note-sticky"></i> NoteAPI</h1>
+            <p class="subtitle">Заметки</p>
+        </header>
+        <section class="create-note">
+            <h2>Новая заметка</h2>
+            <form id="noteForm">
+                <input type="text" id="titleInput" placeholder="Заголовок (минимум 5 символов)" required minlength="5">
+                <textarea id="contentInput" rows="3" placeholder="Содержание... (не пустое)" required></textarea>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="publicCheckbox">
+                    <span>Публичная заметка</span>
+                </label>
+                <button type="submit" class="btn-primary">
+                    <i class="fa-regular fa-floppy-disk"></i> Сохранить
+                </button>
+            </form>
+        </section>
+        <section class="notes-section">
+            <div class="notes-header">
+                <h2>Все заметки</h2>
+                <label class="filter-toggle">
+                    <input type="checkbox" id="filterPublic">
+                    <span><i class="fa-solid fa-globe"></i> Только публичные</span>
+                </label>
+            </div>
+            <div id="notesList" class="notes-grid">
+                <div class="loading">Загрузка заметок...</div>
+            </div>
+        </section>
+    </div>
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Редактировать заметку</h2>
+                <button class="close-modal" onclick="closeEditModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editId">
+                <input type="text" id="editTitle" placeholder="Заголовок" required minlength="5">
+                <textarea id="editContent" rows="4" placeholder="Содержание" required></textarea>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="editPublic">
+                    <span>Публичная заметка</span>
+                </label>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">
+                        <i class="fa-regular fa-pen-to-square"></i> Обновить
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
